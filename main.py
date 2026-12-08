@@ -16,6 +16,9 @@ SENTENCE = (
 
 
 def main() -> None:
+    # The gate accepts 1 to 200 characters of non-blank UTF-8 text;
+    # refuse to write anything outside it rather than ship an invalid entry.
+    assert 1 <= len(SENTENCE) <= 200 and SENTENCE.strip(), "sentence out of gate"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(SENTENCE + "\n")
